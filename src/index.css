@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  --color-graphite-primary: #24282C;
+  --color-graphite-secondary: #30353A;
+  --color-graphite-dark: #1C2024;
+  --color-graphite-deep: #15191D;
+  --color-graphite-medium: #3B4147;
+  --color-graphite-card: #292E33;
+  --color-graphite-border: #484E54;
+  --color-text-main: #E8EAEC;
+  --color-text-secondary: #AFB5BB;
+  --color-text-muted: #858D95;
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #24282C;
+    color: #E8EAEC;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Creative 3D Single Architectural Door Gate Perspective Utilities */
+.door-perspective {
+  perspective: 1250px;
+}
+
+.single-gate-door {
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  transition:
+    transform 0.56s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.35s ease;
+}
+
+[data-open="true"] .single-gate-door {
+  transform: rotateY(-86deg);
+  box-shadow: 20px 20px 38px -12px rgba(10, 12, 16, 0.88);
+}
+
+/* Subtle Architectural Orbital Wireframe Motion */
+@keyframes architectural-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-architectural-orbit {
+  animation: architectural-orbit 42s linear infinite;
+}
+
+.animate-architectural-orbit-reverse {
+  animation: architectural-orbit 58s linear infinite reverse;
+}
+
+@keyframes interior-reveal {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-interior-reveal {
+  animation: interior-reveal 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Floating 3D Navbar Depth */
+.nav-3d-shell {
+  transform-style: preserve-3d;
+  box-shadow:
+    0 18px 42px -18px rgba(15, 18, 22, 0.72),
+    0 1px 0 0 rgba(232, 234, 236, 0.08) inset;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .single-gate-door,
+  [data-open="true"] .single-gate-door {
+    transform: none !important;
+    transition: opacity 0.2s ease !important;
+  }
+
+  [data-open="true"] .single-gate-door {
+    opacity: 0.14;
+  }
+
+  .animate-architectural-orbit,
+  .animate-architectural-orbit-reverse,
+  .animate-interior-reveal {
+    animation: none !important;
+  }
+}
