@@ -1,5 +1,5 @@
 export const ASSETS = {
-  profilePhoto: '/images/portrait-isolated.png',
+  profilePhoto: '/assets/aistudio/image_6fd7af0e.png',
   mascotLogo: '/images/mascot-graphite.png',
   resumePdf: '/Abdul_Rehman_Faisal_Resume.pdf',
 } as const;

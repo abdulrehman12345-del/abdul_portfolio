@@ -135,7 +135,7 @@ export function Hero() {
             </div>
           </motion.div>
 
-          {/* Right Column: Pure Isolated Portrait + Soft Radial Graphite Ambient Glow (NO box, NO frame, NO shapes) */}
+          {/* Right Column: Pure Seamless Portrait + Soft Diffused Graphite Glow (NO box, NO border, NO shapes) */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -144,27 +144,17 @@ export function Hero() {
             onMouseLeave={resetParallax}
             className="relative flex items-end justify-center lg:col-span-6"
           >
-            <div className="relative flex w-full max-w-[460px] items-end justify-center">
-              {/* Soft radial graphite ambient lighting smoothly fading into surrounding charcoal */}
+            <div className="relative flex w-full max-w-[470px] items-end justify-center">
+              {/* Soft diffused atmospheric charcoal/graphite light behind portrait */}
               <div
                 aria-hidden="true"
                 style={{
                   background:
-                    'radial-gradient(ellipse 70% 72% at 50% 44%, rgba(59, 65, 71, 0.85) 0%, rgba(36, 40, 44, 0.42) 48%, rgba(21, 25, 29, 0) 76%)',
+                    'radial-gradient(ellipse 56% 54% at 50% 43%, rgba(84, 92, 102, 0.46) 0%, rgba(50, 56, 63, 0.26) 46%, rgba(32, 36, 40, 0) 78%)',
                   transform: `translate3d(${parallax.x * -0.45}px, ${parallax.y * -0.45}px, 0)`,
                   transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
                 }}
-                className="pointer-events-none absolute -inset-x-8 -inset-y-6"
-              />
-
-              {/* Subtle deeper charcoal back-fade near shoulders/base */}
-              <div
-                aria-hidden="true"
-                style={{
-                  background:
-                    'radial-gradient(ellipse 65% 45% at 50% 82%, rgba(21, 25, 29, 0.7) 0%, rgba(21, 25, 29, 0) 75%)',
-                }}
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-44"
+                className="pointer-events-none absolute -inset-x-12 -inset-y-10"
               />
 
               {!portraitError ? (
@@ -176,13 +166,15 @@ export function Hero() {
                   style={{
                     transform: `translate3d(${parallax.x * 0.4}px, ${parallax.y * 0.4}px, 0)`,
                     transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
-                    filter: 'drop-shadow(0 0 28px rgba(232, 234, 236, 0.08))',
+                    filter: 'brightness(0.96) contrast(1.03)',
                     maskImage:
-                      'linear-gradient(to bottom, black 74%, rgba(0, 0, 0, 0.5) 89%, transparent 100%)',
+                      'linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 4.5%, black 56%, rgba(0, 0, 0, 0.52) 82%, transparent 99%), radial-gradient(ellipse 52% 54% at 50% 44%, black 56%, rgba(0, 0, 0, 0.7) 78%, transparent 100%)',
                     WebkitMaskImage:
-                      'linear-gradient(to bottom, black 74%, rgba(0, 0, 0, 0.5) 89%, transparent 100%)',
+                      'linear-gradient(to right, transparent 0%, black 9%, black 91%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 4.5%, black 56%, rgba(0, 0, 0, 0.52) 82%, transparent 99%), radial-gradient(ellipse 52% 54% at 50% 44%, black 56%, rgba(0, 0, 0, 0.7) 78%, transparent 100%)',
+                    maskComposite: 'intersect',
+                    WebkitMaskComposite: 'source-in',
                   }}
-                  className="relative z-10 h-auto w-full max-w-[410px] select-none object-contain"
+                  className="relative z-10 h-auto w-full max-w-[430px] select-none object-contain"
                 />
               ) : (
                 <div className="relative z-10 flex flex-col items-center justify-center gap-3 py-20 text-center text-[#E8EAEC]">

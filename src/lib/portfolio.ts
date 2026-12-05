@@ -132,7 +132,12 @@ export function resolveGateExit(): GateInteractionState {
 
 export interface ProjectInquiryPayload {
   senderName: string;
+  companyName?: string;
+  email?: string;
+  whatsapp?: string;
   serviceInterest: string;
+  estimatedBudget?: string;
+  projectTimeline?: string;
   message: string;
 }
 
@@ -142,7 +147,12 @@ export function buildMailtoInquiryUrl(payload: ProjectInquiryPayload): string {
     : 'Project Inquiry';
   const lines = [
     payload.senderName.trim() ? `Name: ${payload.senderName.trim()}` : '',
+    payload.companyName?.trim() ? `Company: ${payload.companyName.trim()}` : '',
+    payload.email?.trim() ? `Email: ${payload.email.trim()}` : '',
+    payload.whatsapp?.trim() ? `WhatsApp: ${payload.whatsapp.trim()}` : '',
     payload.serviceInterest.trim() ? `Service: ${payload.serviceInterest.trim()}` : '',
+    payload.estimatedBudget?.trim() ? `Budget: ${payload.estimatedBudget.trim()}` : '',
+    payload.projectTimeline?.trim() ? `Timeline: ${payload.projectTimeline.trim()}` : '',
     '',
     payload.message.trim() || 'Hello Abdul, I would like to discuss a project.',
   ].filter((line, idx, arr) => !(line === '' && arr[idx - 1] === ''));
@@ -151,16 +161,22 @@ export function buildMailtoInquiryUrl(payload: ProjectInquiryPayload): string {
   return `mailto:${CONTACT_DETAILS.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
-export function buildWhatsAppInquiryUrl(payload: ProjectInquiryPayload): string {
+export function buildWhatsAppInquiryUrl(payload: ProjectInquiryPayload, targetNumber?: string): string {
   const parts = [
     'Hello Abdul,',
-    payload.senderName.trim() ? `I am ${payload.senderName.trim()}.` : '',
-    payload.serviceInterest.trim() ? `I would like to discuss: ${payload.serviceInterest.trim()}.` : '',
-    payload.message.trim(),
+    payload.senderName.trim() ? `Name: ${payload.senderName.trim()}.` : '',
+    payload.companyName?.trim() ? `Company: ${payload.companyName.trim()}.` : '',
+    payload.email?.trim() ? `Email: ${payload.email.trim()}.` : '',
+    payload.whatsapp?.trim() ? `WhatsApp: ${payload.whatsapp.trim()}.` : '',
+    payload.serviceInterest.trim() ? `Service: ${payload.serviceInterest.trim()}.` : '',
+    payload.estimatedBudget?.trim() ? `Budget: ${payload.estimatedBudget.trim()}.` : '',
+    payload.projectTimeline?.trim() ? `Timeline: ${payload.projectTimeline.trim()}.` : '',
+    `Project: ${payload.message.trim()}`,
   ].filter(Boolean);
 
-  const text = parts.join(' ');
-  return `https://wa.me/${CONTACT_DETAILS.whatsappNumber}?text=${encodeURIComponent(text)}`;
+  const cleanNumber = (targetNumber || CONTACT_DETAILS.whatsappNumber).replace(/\D/g, '');
+  const text = parts.join('\n');
+  return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`;
 }
 
 export function validateInquiryInput(payload: ProjectInquiryPayload): {
